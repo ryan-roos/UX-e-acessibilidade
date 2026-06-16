@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Digital Seguro - Acessibilidade para a Melhor Idade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================================================
+       CONTROLES DE ACESSIBILIDADE E SEÇÃO (INPUTS INVISÍVEIS)
+       ================================================== -->
+    <!-- Acessibilidade -->
+    <input type="checkbox" id="toggle-font" class="sr-only">
+    <input type="checkbox" id="toggle-contrast" class="sr-only">
+
+    <!-- Abas de Navegação -->
+    <input type="radio" name="main-tabs" id="tab-home" class="sr-only" checked>
+    <input type="radio" name="main-tabs" id="tab-dicas" class="sr-only">
+    <input type="radio" name="main-tabs" id="tab-simulador" class="sr-only">
+    <input type="radio" name="main-tabs" id="tab-ajuda" class="sr-only">
+
+    <!-- Acordeão de Dicas -->
+    <input type="radio" name="accordion-tips" id="tip-none" class="sr-only" checked>
+    <input type="radio" name="accordion-tips" id="tip1" class="sr-only">
+    <input type="radio" name="accordion-tips" id="tip2" class="sr-only">
+    <input type="radio" name="accordion-tips" id="tip3" class="sr-only">
+    <input type="radio" name="accordion-tips" id="tip4" class="sr-only">
+
+    <!-- ==================================================
+       CABEÇALHO (HEADER)
+       ================================================== -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon" aria-hidden="true">👴👵</div>
+                <div>
+                    <h1 class="app-title">Guia Digital Seguro</h1>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Seu companheiro de internet</span>
+                </div>
+            </div>
+
+            <!-- Painel de Acessibilidade -->
+            <div class="accessibility-panel">
+                <label for="toggle-font" class="btn-acc btn-acc-font" title="Aumentar o tamanho do texto do aplicativo">
+                    <span style="font-size: 1.3rem;">A⁺</span>
+                    <span>Aumentar Letra</span>
+                </label>
+                <label for="toggle-contrast" class="btn-acc btn-acc-contrast"
+                    title="Alternar modo de alto contraste para leitura">
+                    <span>◐</span>
+                    <span>Alto Contraste</span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================================================
+       BARRA DE NAVEGAÇÃO PRINCIPAL (TABS)
+       ================================================== -->
+    <nav>
+        <div class="nav-container">
+            <label for="tab-home" class="nav-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                </svg>
+                <span>Início</span>
+            </label>
+
+            <label for="tab-dicas" class="nav-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg>
+                <span>Aprender Dicas</span>
+            </label>
+
+            <label for="tab-simulador" class="nav-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                <span>Testar Jogo</span>
+            </label>
+
+            <label for="tab-ajuda" class="nav-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a1 1 0 0 0-1.01.24l-1.57 1.57c-2.83-1.44-5.15-3.76-6.59-6.59l1.57-1.57a1 1 0 0 0 .24-1.01A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4.01c-.55 0-1 .45-1 1C3 13.92 11.08 22 21.01 22c.55 0 1-.45 1-1v-4.62c0-.55-.45-1-1-1z" />
+                </svg>
+                <span>Pedir Ajuda</span>
+            </label>
+        </div>
+    </nav>
+
+    <!-- ==================================================
+       CONTEÚDO PRINCIPAL (MAIN)
+       ================================================== -->
+    <main>
+
+        <!-- 1. SEÇÃO INÍCIO -->
+        <section class="section-panel" id="sec-home">
+            <div class="card welcome-box">
+                <div class="helper-mascot">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                    </svg>
+                </div>
+                <h2>Seja muito bem-vindo!</h2>
+                <p>A internet é excelente para conversar com os filhos, netos, ver notícias e pagar contas. Mas
+                    precisamos navegar com <strong>segurança</strong>.</p>
+                <p>Este aplicativo foi feito especialmente para você aprender de forma simples, com letras fáceis de ler
+                    e explicações claras.</p>
+            </div>
+
+            <div class="quick-start">
+                <div class="start-card">
+                    <h3>📘 Passo 1: Aprender</h3>
+                    <p>Clique no botão <strong>"Aprender Dicas"</strong> acima para ver as principais regras de
+                        segurança digital detalhadas.</p>
+                </div>
+                <div class="start-card">
+                    <h3>🎮 Passo 2: Treinar</h3>
+                    <p>No botão <strong>"Testar Jogo"</strong>, você pode brincar de responder o que faria em situações
+                        reais da internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SEÇÃO DICAS (ACORDEÃO COMPLETO) -->
+        <section class="section-panel" id="sec-dicas">
+            <div class="card">
+                <h2>Aprenda a se Proteger</h2>
+                <p>Preparamos dicas muito importantes. Clique em cada assunto abaixo para ler as informações completas:
+                </p>
+            </div>
+
+            <div class="tip-accordion">
+                <!-- Tópico 1 -->
+                <div class="tip-item">
+                    <label for="tip1" class="tip-header">
+                        <span>🔑 1. Como Criar Senhas Seguras</span>
+                        <span class="tip-icon-indicator">▼</span>
+                    </label>
+                    <div class="tip-content">
+                        <p>Sua senha é a chave da sua casa digital. Se ela for fácil, qualquer um pode entrar.</p>
+                        <div class="alert-box">
+                            <strong>❌ O que NÃO fazer:</strong> Não use seu ano de nascimento, nome de netos ou
+                            sequências simples como "12345".
+                        </div>
+                        <div class="success-box">
+                            <strong>✅ Dica de Ouro:</strong> Pense em uma frase simples que você gosta e misture com
+                            números. <br>
+                            <em>Exemplo: "GostoDeCafeComBolo10#"</em>. É muito mais segura e fácil de você lembrar!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tópico 2 -->
+                <div class="tip-item">
+                    <label for="tip2" class="tip-header">
+                        <span>📱 2. Proteção contra Golpes no WhatsApp</span>
+                        <span class="tip-icon-indicator">▼</span>
+                    </label>
+                    <div class="tip-content">
+                        <p>O golpe do "novo número" é muito comum. Alguém finge ser seu filho ou neto dizendo que mudou
+                            de celular e pede dinheiro.</p>
+                        <div class="alert-box">
+                            <strong>❌ O que NÃO fazer:</strong> Nunca faça transferências ou Pix antes de ter certeza
+                            absoluta de quem está falando.
+                        </div>
+                        <div class="success-box">
+                            <strong>✅ O que fazer:</strong> Se receber uma mensagem assim, ligue imediatamente para o
+                            <strong>número antigo</strong> do seu familiar. Se ele não atender, ligue para outra pessoa
+                            da família para confirmar a história.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tópico 3 -->
+                <div class="tip-item">
+                    <label for="tip3" class="tip-header">
+                        <span>🏦 3. Ligações Falsas do Banco</span>
+                        <span class="tip-icon-indicator">▼</span>
+                    </label>
+                    <div class="tip-content">
+                        <p>Criminosos ligam fingindo trabalhar no banco ou no cartão de crédito, informando sobre uma
+                            "compra suspeita" que você teria feito.</p>
+                        <ul class="tip-bullet-list">
+                            <li>Eles pedem para você confirmar dados ou digitar sua senha.</li>
+                            <li>Podem pedir para você fazer um Pix para "proteger" sua conta.</li>
+                        </ul>
+                        <div class="alert-box">
+                            <strong>🚨 Atenção:</strong> Bancos reais <strong>NUNCA</strong> ligam pedindo senha,
+                            devolução de dinheiro ou transferências Pix.
+                        </div>
+                        <div class="success-box">
+                            <strong>✅ Como agir:</strong> Desligue o telefone na hora. Se ficar na dúvida, pegue seu
+                            cartão físico, ligue para o número oficial impresso atrás dele ou peça ajuda a alguém de
+                            confiança.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tópico 4 -->
+                <div class="tip-item">
+                    <label for="tip4" class="tip-header">
+                        <span>🛒 4. Links e Promoções Mentirosas</span>
+                        <span class="tip-icon-indicator">▼</span>
+                    </label>
+                    <div class="tip-content">
+                        <p>Sabe aquelas mensagens no WhatsApp dizendo "Ganhe um brinde grátis clicando aqui" ou produtos
+                            extremamente baratos?</p>
+                        <div class="alert-box">
+                            <strong>⚠️ Perigo:</strong> Esses links servem para roubar as suas senhas e acessar os seus
+                            aplicativos.
+                        </div>
+                        <div class="success-box">
+                            <strong>✅ Regra de Ouro:</strong> Desconfie de coisas gratuitas demais. Na dúvida, não
+                            clique em nenhum link enviado por pessoas desconhecidas ou grupos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEÇÃO SIMULADOR (QUIZ INTERATIVO) -->
+        <section class="section-panel" id="sec-simulador">
+            <div class="card">
+                <h2>Jogo de Treinamento</h2>
+                <p>Treine o seu conhecimento! Selecione a opção que você acha correta para cada situação abaixo:</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Pergunta 1 -->
+                <div class="question-card">
+                    <!-- Inputs de Resposta da Q1 -->
+                    <input type="radio" name="quiz-q1" id="q1-a" class="sr-only">
+                    <input type="radio" name="quiz-q1" id="q1-b" class="sr-only">
+
+                    <p class="question-title">1. Um número de WhatsApp desconhecido, com a foto de perfil do seu filho,
+                        manda mensagem dizendo que mudou de número e precisa que você pague uma conta urgente de R$
+                        500,00. O que você faz?</p>
+
+                    <div class="options-list">
+                        <label for="q1-a" class="option-label">
+                            🔴 Faço o Pix na hora para ajudar, afinal ele é meu filho e parece urgente.
+                        </label>
+                        <label for="q1-b" class="option-label">
+                            🟢 Não envio nada. Ligo imediatamente para o número antigo do meu filho ou para o
+                            marido/esposa dele para confirmar.
+                        </label>
+                    </div>
+
+                    <!-- Feedbacks -->
+                    <div class="feedback" id="fb-q1-errado"
+                        style="background-color: var(--error-light); border-left: 6px solid var(--error); color: var(--text-main);">
+                        ❌ Ops! Opção errada. <br>
+                        Fazer o Pix direto é muito perigoso. Criminosos roubam fotos das redes sociais para fingir que
+                        são seus familiares. Sempre confirme ligando por voz para o número antigo do parente!
+                    </div>
+                    <div class="feedback" id="fb-q1-certo"
+                        style="background-color: var(--success-light); border-left: 6px solid var(--success); color: var(--text-main);">
+                        🎉 Parabéns! Opção correta! <br>
+                        Você agiu com prudência. Confirmar por ligação tradicional é a melhor forma de se proteger desse
+                        golpe muito comum.
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="question-card">
+                    <!-- Inputs de Resposta da Q2 -->
+                    <input type="radio" name="quiz-q2" id="q2-a" class="sr-only">
+                    <input type="radio" name="quiz-q2" id="q2-b" class="sr-only">
+
+                    <p class="question-title">2. Você recebe uma ligação de um suposto funcionário do seu banco dizendo
+                        que clonaram seu cartão de crédito e pede para você digitar sua senha no teclado do telefone
+                        para cancelar. Como você reage?</p>
+
+                    <div class="options-list">
+                        <label for="q2-a" class="option-label">
+                            🟢 Desligo a ligação na hora, pois bancos nunca pedem senha por telefone.
+                        </label>
+                        <label for="q2-b" class="option-label">
+                            🔴 Digito a senha rapidamente para evitar que roubem meu dinheiro.
+                        </label>
+                    </div>
+
+                    <!-- Feedbacks -->
+                    <div class="feedback" id="fb-q2-certo"
+                        style="background-color: var(--success-light); border-left: 6px solid var(--success); color: var(--text-main);">
+                        🎉 Sensacional! Você acertou. <br>
+                        Desligar imediatamente é a atitude perfeita. O banco legítimo nunca solicita senhas, códigos ou
+                        que você faça transferências por ligação telefônica.
+                    </div>
+                    <div class="feedback" id="fb-q2-errado"
+                        style="background-color: var(--error-light); border-left: 6px solid var(--error); color: var(--text-main);">
+                        ❌ Cuidado! <br>
+                        Ao digitar sua senha, os golpistas conseguem capturá-la. Lembre-se: em caso de qualquer dúvida,
+                        desligue e ligue você mesmo para o número atrás do seu cartão.
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="question-card">
+                    <!-- Inputs de Resposta da Q3 -->
+                    <input type="radio" name="quiz-q3" id="q3-a" class="sr-only">
+                    <input type="radio" name="quiz-q3" id="q3-b" class="sr-only">
+
+                    <p class="question-title">3. Chegou um link no seu WhatsApp dizendo que uma loja famosa está
+                        distribuindo jogos de panela de graça para quem clicar e compartilhar a mensagem. Qual é a
+                        melhor atitude?</p>
+
+                    <div class="options-list">
+                        <label for="q3-a" class="option-label">
+                            🔴 Clico no link para garantir o meu presente e espalho para os meus amigos.
+                        </label>
+                        <label for="q3-b" class="option-label">
+                            🟢 Apago a mensagem e não clico. Sei que brindes milagrosos costumam ser golpes.
+                        </label>
+                    </div>
+
+                    <!-- Feedbacks -->
+                    <div class="feedback" id="fb-q3-errado"
+                        style="background-color: var(--error-light); border-left: 6px solid var(--error); color: var(--text-main);">
+                        ❌ Atenção! <br>
+                        Links de brindes grátis e promoções incríveis quase sempre são vírus criados para roubar dados
+                        do celular. Evite clicar e nunca passe adiante.
+                    </div>
+                    <div class="feedback" id="fb-q3-certo"
+                        style="background-color: var(--success-light); border-left: 6px solid var(--success); color: var(--text-main);">
+                        🎉 Excelente escolha! <br>
+                        Apagar e desconsiderar mensagens de brindes fáceis evita vírus no celular e fraudes na sua
+                        conta. Muito bem!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEÇÃO PEDIR AJUDA -->
+        <section class="section-panel" id="sec-ajuda">
+            <div class="card">
+                <h2>Contatos de Segurança Rápidos</h2>
+                <p>Se você acha que caiu em um golpe, ou precisa de orientação imediata, não fique com vergonha ou medo.
+                    Fale com um desses canais oficiais de ajuda:</p>
+            </div>
+
+            <div class="help-grid">
+                <!-- Cartão 1 -->
+                <div class="help-card">
+                    <div class="help-card-info">
+                        <h3>📞 Polícia Militar</h3>
+                        <p>Para emergências gerais de segurança ou se você estiver sob ameaça imediata.</p>
+                    </div>
+                    <a href="tel:190" class="btn-call">
+                        <span>Ligar para o 190</span>
+                    </a>
+                </div>
+
+                <!-- Cartão 2 -->
+                <div class="help-card">
+                    <div class="help-card-info">
+                        <h3>💬 Direitos Humanos (Disque 100)</h3>
+                        <p>Para relatar qualquer tipo de violência, abuso financeiro ou golpes contra pessoas idosas.
+                        </p>
+                    </div>
+                    <a href="tel:100" class="btn-call">
+                        <span>Ligar para o 100</span>
+                    </a>
+                </div>
+
+                <!-- Cartão 3 -->
+                <div class="help-card">
+                    <div class="help-card-info">
+                        <h3>👵 Estatuto do Idoso</h3>
+                        <p>Central de orientações para apoio, suporte social e jurídico à pessoa idosa.</p>
+                    </div>
+                    <a href="tel:0800" class="btn-call">
+                        <span>Ligar para Assistência</span>
+                    </a>
+                </div>
+
+                <!-- Cartão 4 -->
+                <div class="help-card">
+                    <div class="help-card-info">
+                        <h3>👪 Chamar Família</h3>
+                        <p>Ligue para seu filho, filha, neto ou vizinho de confiança. Pedir ajuda é um ato de sabedoria!
+                        </p>
+                    </div>
+                    <a href="tel:" class="btn-call" style="background-color: var(--primary);">
+                        <span>Ligar para Confiança</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================================================
+       RODAPÉ (FOOTER)
+       ================================================== -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text"><strong>Guia Digital Seguro</strong> - Desenvolvido para proteger quem mais amamos.
+            </p>
+            <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.8rem;">Todas as dicas são meramente
+                educativas. Nunca forneça dados pessoais a desconhecidos.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

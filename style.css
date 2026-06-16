@@ -1,0 +1,671 @@
+/* --------------------------------------------------
+       1. VARIÁVEIS DE DESIGN E INICIALIZAÇÃO
+       -------------------------------------------------- */
+:root {
+    /* Paleta Amigável (Cores Claras e Calmas) */
+    --font-scale: 1rem;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --error: #b91c1c;
+    --error-light: #fee2e2;
+    --border-color: #cbd5e1;
+    --focus-ring: #0284c7;
+    --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --transition: all 0.25s ease;
+}
+
+/* --------------------------------------------------
+       2. REGRAS DE ACESSIBILIDADE VIA CSS (:has)
+       -------------------------------------------------- */
+/* Aumento de Fonte */
+body:has(#toggle-font:checked) {
+    --font-scale: 1.25rem;
+    /* Aumenta a base tipográfica em 25% */
+}
+
+/* Modo de Alto Contraste (Cores com contraste máximo para visão reduzida) */
+body:has(#toggle-contrast:checked) {
+    --bg-color: #000000;
+    --card-bg: #121212;
+    --text-main: #ffffff;
+    --text-muted: #e2e8f0;
+    --primary: #ffff00;
+    /* Amarelo de alto contraste */
+    --primary-hover: #e6e600;
+    --success: #00ff00;
+    --success-light: #002200;
+    --error: #ff3333;
+    --error-light: #220000;
+    --border-color: #ffff00;
+    --focus-ring: #ffff00;
+}
+
+/* Reset Geral */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-size: calc(var(--font-scale) * 1.1);
+    line-height: 1.6;
+    transition: var(--transition);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Esconder inputs de controle por trás de labels acessíveis */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Foco acessível por teclado */
+*:focus-visible {
+    outline: 4px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* --------------------------------------------------
+       3. ESTRUTURA DO TOPO (HEADER)
+       -------------------------------------------------- */
+header {
+    background-color: var(--card-bg);
+    border-bottom: 3px solid var(--border-color);
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    background-color: var(--primary);
+    color: var(--bg-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Botão ou ícone para alto contraste */
+body:has(#toggle-contrast:checked) .logo-icon {
+    color: #000;
+}
+
+.app-title {
+    font-size: calc(var(--font-scale) * 1.4);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+/* Controles de Acessibilidade */
+.accessibility-panel {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-acc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+    font-size: calc(var(--font-scale) * 0.95);
+}
+
+.btn-acc:hover {
+    border-color: var(--primary);
+    transform: scale(1.02);
+}
+
+/* Mudança visual quando ativo */
+body:has(#toggle-font:checked) .btn-acc-font {
+    background-color: var(--primary);
+    color: var(--card-bg);
+    border-color: var(--primary);
+}
+
+body:has(#toggle-contrast:checked) .btn-acc-contrast {
+    background-color: var(--primary);
+    color: #000000;
+    border-color: var(--primary);
+}
+
+/* --------------------------------------------------
+       4. MENUS E NAVEGAÇÃO POR ABAS (PURE CSS)
+       -------------------------------------------------- */
+nav {
+    background-color: var(--card-bg);
+    border-bottom: 2px solid var(--border-color);
+    padding: 0.5rem;
+}
+
+.nav-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .nav-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.nav-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1rem 0.5rem;
+    background-color: var(--bg-color);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition);
+    user-select: none;
+    font-size: calc(var(--font-scale) * 1.05);
+}
+
+.nav-label:hover {
+    background-color: var(--border-color);
+}
+
+.nav-label svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+/* Lógica das abas selecionadas */
+body:has(#tab-home:checked) label[for="tab-home"],
+body:has(#tab-dicas:checked) label[for="tab-dicas"],
+body:has(#tab-simulador:checked) label[for="tab-simulador"],
+body:has(#tab-ajuda:checked) label[for="tab-ajuda"] {
+    background-color: var(--primary);
+    color: var(--card-bg);
+    border-color: var(--primary);
+}
+
+body:has(#tab-home:checked) label[for="tab-home"] svg,
+body:has(#tab-dicas:checked) label[for="tab-dicas"] svg,
+body:has(#tab-simulador:checked) label[for="tab-simulador"] svg,
+body:has(#tab-ajuda:checked) label[for="tab-ajuda"] svg {
+    color: var(--card-bg);
+}
+
+/* Se as abas estiverem em alto contraste */
+body:has(#toggle-contrast:checked):has(#tab-home:checked) label[for="tab-home"],
+body:has(#toggle-contrast:checked):has(#tab-dicas:checked) label[for="tab-dicas"],
+body:has(#toggle-contrast:checked):has(#tab-simulador:checked) label[for="tab-simulador"],
+body:has(#toggle-contrast:checked):has(#tab-ajuda:checked) label[for="tab-ajuda"] {
+    color: #000;
+}
+
+/* --------------------------------------------------
+       5. ÁREA DE CONTEÚDO PRINCIPAL
+       -------------------------------------------------- */
+main {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.section-panel {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Exibição condicional das seções */
+body:has(#tab-home:checked) #sec-home,
+body:has(#tab-dicas:checked) #sec-dicas,
+body:has(#tab-simulador:checked) #sec-simulador,
+body:has(#tab-ajuda:checked) #sec-ajuda {
+    display: block;
+}
+
+/* Estilo Base dos Cards */
+.card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+h2 {
+    font-size: calc(var(--font-scale) * 1.6);
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Se for alto contraste */
+body:has(#toggle-contrast:checked) h2 {
+    color: var(--primary);
+}
+
+p {
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------
+       6. CONTEÚDO: HOME (BOAS-VINDAS)
+       -------------------------------------------------- */
+.welcome-box {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-color) 100%);
+    border: 3px solid var(--primary);
+}
+
+.welcome-box p {
+    font-size: calc(var(--font-scale) * 1.25);
+}
+
+.helper-mascot {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.helper-mascot svg {
+    width: 70px;
+    height: 70px;
+    fill: var(--card-bg);
+}
+
+.quick-start {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+    .quick-start {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.start-card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.start-card h3 {
+    font-size: calc(var(--font-scale) * 1.2);
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+/* --------------------------------------------------
+       7. CONTEÚDO: DICAS DE SEGURANÇA (ACORDEÃO CSS)
+       -------------------------------------------------- */
+.tip-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tip-item {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+.tip-header {
+    width: 100%;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: calc(var(--font-scale) * 1.25);
+    font-weight: bold;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tip-header:hover {
+    background-color: var(--bg-color);
+}
+
+.tip-icon-indicator {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-size: 1.2rem;
+}
+
+.tip-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1.5rem;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    background-color: var(--card-bg);
+}
+
+/* Lógica de Expansão de Acordeão com CSS usando os inputs */
+#tip1:checked~#sec-dicas .tip-item:nth-child(1) .tip-content,
+#tip2:checked~#sec-dicas .tip-item:nth-child(2) .tip-content,
+#tip3:checked~#sec-dicas .tip-item:nth-child(3) .tip-content,
+#tip4:checked~#sec-dicas .tip-item:nth-child(4) .tip-content {
+    max-height: 1000px;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#tip1:checked~#sec-dicas .tip-item:nth-child(1) .tip-icon-indicator,
+#tip2:checked~#sec-dicas .tip-item:nth-child(2) .tip-icon-indicator,
+#tip3:checked~#sec-dicas .tip-item:nth-child(3) .tip-icon-indicator,
+#tip4:checked~#sec-dicas .tip-item:nth-child(4) .tip-icon-indicator {
+    transform: rotate(180deg);
+    background-color: var(--primary);
+    color: var(--card-bg);
+}
+
+.tip-bullet-list {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.tip-bullet-list li {
+    margin-bottom: 0.75rem;
+}
+
+.alert-box {
+    background-color: var(--error-light);
+    border-left: 6px solid var(--error);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    color: var(--text-main);
+}
+
+.success-box {
+    background-color: var(--success-light);
+    border-left: 6px solid var(--success);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    color: var(--text-main);
+}
+
+/* --------------------------------------------------
+       8. CONTEÚDO: SIMULADOR (QUIZ INTERATIVO CSS)
+       -------------------------------------------------- */
+.quiz-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.question-card {
+    background-color: var(--card-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.question-title {
+    font-size: calc(var(--font-scale) * 1.3);
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.option-label {
+    display: block;
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    background-color: var(--bg-color);
+}
+
+.option-label:hover {
+    border-color: var(--primary);
+    background-color: var(--card-bg);
+}
+
+/* Feedbacks de Certo / Errado instantâneos no Quiz */
+.feedback {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    font-weight: bold;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Pergunta 1 - Respostas */
+#q1-a:checked~.options-list label[for="q1-a"] {
+    border-color: var(--error);
+    background-color: var(--error-light);
+}
+
+#q1-b:checked~.options-list label[for="q1-b"] {
+    border-color: var(--success);
+    background-color: var(--success-light);
+}
+
+#q1-a:checked~#fb-q1-errado,
+#q1-b:checked~#fb-q1-certo {
+    display: block;
+}
+
+/* Pergunta 2 - Respostas */
+#q2-a:checked~.options-list label[for="q2-a"] {
+    border-color: var(--success);
+    background-color: var(--success-light);
+}
+
+#q2-b:checked~.options-list label[for="q2-b"] {
+    border-color: var(--error);
+    background-color: var(--error-light);
+}
+
+#q2-a:checked~#fb-q2-certo,
+#q2-b:checked~#fb-q2-errado {
+    display: block;
+}
+
+/* Pergunta 3 - Respostas */
+#q3-a:checked~.options-list label[for="q3-a"] {
+    border-color: var(--error);
+    background-color: var(--error-light);
+}
+
+#q3-b:checked~.options-list label[for="q3-b"] {
+    border-color: var(--success);
+    background-color: var(--success-light);
+}
+
+#q3-a:checked~#fb-q3-errado,
+#q3-b:checked~#fb-q3-certo {
+    display: block;
+}
+
+/* --------------------------------------------------
+       9. CONTEÚDO: AJUDA / CONTATOS RÁPIDOS
+       -------------------------------------------------- */
+.help-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+    .help-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.help-card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.help-card-info h3 {
+    font-size: calc(var(--font-scale) * 1.3);
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.btn-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background-color: var(--success);
+    color: white;
+    text-decoration: none;
+    padding: 1.25rem;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: calc(var(--font-scale) * 1.1);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-call:hover {
+    background-color: #166534;
+    transform: translateY(-2px);
+}
+
+/* No modo de alto contraste o botão deve ficar visível */
+body:has(#toggle-contrast:checked) .btn-call {
+    background-color: var(--primary);
+    color: #000;
+    border: 2px solid #000;
+}
+
+/* --------------------------------------------------
+       10. RODAPÉ (FOOTER)
+       -------------------------------------------------- */
+footer {
+    background-color: var(--card-bg);
+    border-top: 2px solid var(--border-color);
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.footer-text {
+    font-size: calc(var(--font-scale) * 0.9);
+    color: var(--text-muted);
+}
